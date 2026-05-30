@@ -1,0 +1,60 @@
+Project Structure
+.
+├── app.py
+├── requirements.txt
+├── database/
+│   └── techcars.db
+├── templates/
+│   ├── index.html
+│   ├── about.html
+│   ├── brand.html
+│   ├── details.html
+│   ├── login.html
+│   ├── signup.html
+│   ├── contact.html
+│   └── _footer.html
+└── static/
+    ├── styles/style.css
+    ├── scripts/script.js
+    ├── scripts/carData.js
+    └── assets/videos/*
+
+
+
+
+technology
+--------------
+frontend - html,css,js,bootstrap
+backend - python, flask, sqlite3
+
+
+
+
+---------------
+"how to run"
+---------------
+
+python -m venv venv --> python virtual enviroment created
+
+./venv/scripts/activate --> if virtual enviroment already created then run
+py app.py --> run the main python webapp
+
+deactivate --> for deactivate the virtual enviroment
+
+
+-------------
+run on mac
+-------------
+
+
+# create virtual enviroment
+python3 -m venv venv
+
+# activate virtual enviroment
+source venv/bin/activate
+
+# run flask app
+python3 app.py
+
+# deactivate when done
+deactivate

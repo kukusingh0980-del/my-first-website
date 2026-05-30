@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Model Details | TechCars</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/carData.js"></script>
+</head>
+
+<body>
+    <!-- MINIMALIST NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-3 px-md-5">
+            <a class="navbar-brand" href="/">TechCars</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <i class="bi bi-list text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/brand">Brands</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link btn-custom" href="/login">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container-fluid px-3 px-md-5" style="position: fixed; top: 78px; z-index: 1200;">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ 'danger' if category == 'danger' else 'secondary' }} mb-2" role="alert">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Content Block -->
+    <div style="padding-top: 75px;">
+        <div class="px-3 px-md-5 mt-4 mb-2" data-aos="fade-down">
+            <a href="/brand"
+                style="color: #86868b; text-decoration:none; font-size: 0.95rem; display:inline-flex; align-items:center;">
+                <i class="fa fa-arrow-left me-2"></i> Back to Fleet
+            </a>
+        </div>
+        <div id="carDetails"></div>
+    </div>
+
+    <script>
+        const carId = new URLSearchParams(window.location.search).get("id") || '1';
+        const car = window.carData[carId] || window.carData[1];
+
+        if (car) {
+            let mHtml = "";
+            car.img.forEach((pic, i) => {
+                mHtml += `<img src="${pic}" data-aos="fade-up" alt="Gallery Image ${i + 1}">`;
+                if (i === 0) {
+                    mHtml += `
+                        <div class="cinematic-block" data-aos="zoom-in">
+                            <video autoplay loop muted playsinline>
+                                <source src="${car.video}" type="video/mp4">
+                            </video>
+                            <div class="overlay-text d-none d-md-block">Unleash Performance.</div>
+                        </div>`;
+                }
+            });
+
+            document.getElementById("carDetails").innerHTML = `
+                <div class="details-layout">
+                    <div class="details-images">${mHtml}</div>
+                    <div class="details-specs">
+                        <h1 class="title-lg mb-2" data-aos="fade-left">${car.name}</h1>
+                        <p class="text-sub mb-4" data-aos="fade-left" data-aos-delay="100" style="color:#ffffff; font-weight:600; font-size:1.6rem;">${car.price}</p>
+                        <p class="mb-5" data-aos="fade-left" data-aos-delay="200" style="color:#86868b; line-height: 1.8; font-size: 1.1rem; max-width: 480px;">${car.review}</p>
+            
+                        <ul class="spec-list" data-aos="fade-up" data-aos-delay="400" style="max-width: 450px;">
+                            <li><span>Top Speed</span> <strong>${car.top}</strong></li>
+                            <li><span>Power Output</span> <strong>${car.bhp || 'N/A'}</strong></li>
+                            <li><span>Torque</span> <strong>${car.torque || 'N/A'}</strong></li>
+                            <li><span>Engine</span> <strong>${car.eng}</strong></li>
+                            <li><span>Transmission</span> <strong>${car.transmission || 'N/A'}</strong></li>
+                            <li><span>Efficiency</span> <strong>${car.fuel || 'N/A'}</strong></li>
+                        </ul>
+                        <div data-aos="fade-up" data-aos-delay="500" style="max-width: 480px; margin-bottom: 50px;">
+                            <h5 class="mb-3 text-white">Features Included</h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                ${car.features.map(f => `<span style="background: rgba(255,255,255,0.08); padding: 8px 18px; border-radius: 30px; font-size:0.9rem; color:#d1d1d6;">${f}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+
+    <footer class="site-footer">
+        <div class="container-fluid px-md-5">
+            <div class="row gy-5">
+                <div class="col-12 col-lg-4" data-aos="fade-up">
+                    <h2 class="mb-3">TechCars</h2>
+                    <p style="max-width:300px;">Redefining the standard of premium automotive retail. Seven iconic
+                        brands, one destination.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2" data-aos="fade-up" data-aos-delay="100">
+                    <h5>Models</h5>
+                    <a href="/details?id=21">Porsche 911</a>
+                    <a href="/details?id=27">Ferrari Roma</a>
+                    <a href="/details?id=31">Rolls-Royce Phantom</a>
+                    <a href="/details?id=29">Lamborghini</a>
+                    <a href="/details?id=24">Mercedes AMG</a>
+                </div>
+                <div class="col-6 col-lg-2" data-aos="fade-up" data-aos-delay="200">
+                    <h5>Company</h5>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/brand">Full Fleet</a>
+                </div>
+                <div class="col-12 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5>Newsletter</h5>
+                    <p class="mb-4">Get exclusive first access to new arrivals and limited allocations.</p>
+                    <form action="{{ url_for('newsletter') }}" method="post" class="newsletter-input-wrap">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> TechCars. All Rights Reserved.</p>
+                <p>New Delhi, India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="scripts/script.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, easing: 'ease-out-cubic' });
+        const yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
